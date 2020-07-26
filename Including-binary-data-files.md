@@ -1,6 +1,6 @@
-The included sample project's `CMakeLists.txt` contains scripts for compiling and linking binary data.
+The sample project's `CMakeLists.txt` contains scripts for compiling and linking binary data within the `data/` directory.
 
-The folder structure for binary data is:
+The structure for the data directory is:
 ```
 data/
     rom/
