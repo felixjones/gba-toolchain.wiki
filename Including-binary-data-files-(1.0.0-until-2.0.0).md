@@ -1,3 +1,6 @@
+**Not available as of 2.0.0**
+***
+
 The sample project's `CMakeLists.txt` contains scripts for compiling and linking binary data within the `data/` directory.
 
 The structure for the data directory is:
