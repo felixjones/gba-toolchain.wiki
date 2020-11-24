@@ -58,3 +58,13 @@ gba_target_link_tonc( my_executable )
 ```c
 #include <tonc.h>
 ```
+## gba_target_link_gba_plusplus( target )
+Includes `gba-plusplus` header library to the given target. See [gba-plusplus](https://github.com/felixjones/gba-plusplus).
+### Example
+```cmake
+gba_target_link_gba_plusplus( my_executable )
+```
+### Example implementation
+```c
+#include <gba/gba.hpp>
+```
