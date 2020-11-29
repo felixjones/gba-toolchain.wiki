@@ -68,3 +68,13 @@ gba_target_link_gba_plusplus( my_executable )
 ```c
 #include <gba/gba.hpp>
 ```
+## gba_target_link_maxmod( target )
+Links `maxmod` to the given target. See [maxmod.devkitpro.org](https://maxmod.devkitpro.org/).
+### Example
+```cmake
+gba_target_link_maxmod( my_executable )
+```
+### Example implementation
+```c
+#include <maxmod.h>
+```
