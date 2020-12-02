@@ -78,3 +78,29 @@ gba_target_link_maxmod( my_executable )
 ```c
 #include <maxmod.h>
 ```
+## gba_target_link_gbfs( target )
+Links `gbfs` to the given target. See [pineight.com/gba/#gbfs](https://pineight.com/gba/#gbfs).
+### Example
+```cmake
+gba_target_link_gbfs( my_executable )
+```
+### Example implementation
+```c
+typedef unsigned int u32;
+typedef unsigned short u16;
+#include <gbfs.h>
+```
+## gba_add_gbfs_target( target ... )
+Adds new GBFS target named `target` with a list of files to be compiled into the GBFS archive.
+### Example
+```cmake
+# Creates resources.gbfs txt/test.txt and gfx/image.bin
+gba_target_link_gbfs( resources.gbfs "txt/test.txt" "gfx/image.bin" )
+```
+## gba_target_add_gbfs_dependency( target gbfsTarget )
+Adds given `gbfsTarget` as a dependency to `target`. This sets up the `bin2s` to convert the `gbfsTarget` to assembly which is subsequently added as a source to `target`.
+If compiling and linking `gbfsTarget` as an object is not desired then a regular `add_dependencies` can be used.
+### Example
+```cmake
+gba_target_add_gbfs_dependency( my_executable resources.gbfs )
+```
