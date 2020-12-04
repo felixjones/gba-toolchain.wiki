@@ -44,6 +44,8 @@ gba_target_link_runtime( my_executable_multiboot multiboot )
 Links gba-toolchain's `libagbabi` to the given target.
 
 `libagbabi` comes with some GBA optimized functions, such as fast IWRAM division and IRQ handlers.
+
+Also defines the macro `__agb_abi` for detecting the presence of `libagbabi` symbols.
 ### Example
 ```cmake
 gba_target_link_agb_abi( my_executable )
