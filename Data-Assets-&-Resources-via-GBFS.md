@@ -25,22 +25,23 @@ This will automatically use `bin2s` to compile and link the gbfs binary to the t
 
 # Using GBFS
 ## Via symbol
-Bin2s creates symbols based on the filename of each asset, so with the above example two symbols are created:
+Bin2s creates symbols based on the filename of the binary target, so with the above example the symbols created are:
 ```c
-const char * const path_to_my_file_bin;
-const int path_to_my_file_bin_len;
+const char * const my_assets_data_gbfs;
+const int my_assets_data_gbfs_len; // Byte length of binary
 
-const char * const path_to_other_thing_txt;
-const int path_to_other_thing_txt_len;
+#include <gbfs.h>
+
+const GBFS_FILE * gbfsFile = (const GBFS_FILE *)my_assets_data_gbfs;
 ```
 ## Via ROM appending
 As of this writing, automatic appending of GBFS dependencies is not yet implemented, however it can still be done manually as detailed in the GBFS readme.txt
 
 The GBFS header is available and it can be used with the `__rom_end` symbol:
 ```c
-#include <gbfs.h>
-
 extern void * const __rom_end; // End of ROM
+
+#include <gbfs.h>
 
 const GBFS_FILE * gbfsFile = find_first_gbfs_file( __rom_end );
 ```
