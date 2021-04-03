@@ -27,12 +27,20 @@ This will automatically use `bin2s` to compile and link the gbfs binary to the t
 ## Via symbol
 Bin2s creates symbols based on the filename of the binary target, so with the above example the symbols created are:
 ```c
-const char * const my_assets_data_gbfs;
-const int my_assets_data_gbfs_len; // Byte length of binary
-
+extern const GBFS_FILE my_assets_data_gbfs;
+extern const int my_assets_data_gbfs_len;
+```
+And used as such:
+```c
+typedef unsigned short u16;
+typedef unsigned int u32;
 #include <gbfs.h>
 
-const GBFS_FILE * gbfsFile = (const GBFS_FILE *)my_assets_data_gbfs;
+extern const GBFS_FILE my_assets_data_gbfs;
+
+int main() {
+  const void * myFile = gbfs_get_obj( &my_assets_data_gbfs, "path/to/my/file.bin", NULL );
+}
 ```
 ## Via ROM appending
 As of this writing, automatic appending of GBFS dependencies is not yet implemented, however it can still be done manually as detailed in the GBFS readme.txt
@@ -41,7 +49,12 @@ The GBFS header is available and it can be used with the `__rom_end` symbol:
 ```c
 extern void * const __rom_end; // End of ROM
 
+typedef unsigned short u16;
+typedef unsigned int u32;
 #include <gbfs.h>
 
-const GBFS_FILE * gbfsFile = find_first_gbfs_file( __rom_end );
+int main() {
+  const GBFS_FILE * gbfsFile = find_first_gbfs_file( __rom_end );
+  const void * myFile = gbfs_get_obj( gbfsFile, "path/to/my/file.bin", NULL );
+}
 ```
