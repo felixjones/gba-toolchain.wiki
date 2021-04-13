@@ -43,7 +43,9 @@ Once you click `OK` the CMake project will load in CLion, which will trigger the
 
 ## Compile!
 
-Once everything has settled, simple select Build then Build Project from the menu to compile the example.
+Once everything has settled, select Build then Build Project from the menu to compile the example.
+
+I recommend you browse the sample's sources in the project tree and inspect the CMakeLists.txt file to get a feel for everything
 
 # Setting up GDB & mGBA debugging
 
@@ -71,13 +73,15 @@ Important parts:
 * GDB Server args should have `-g` to tell mGBA to wait for GDB to connect, and it should have the name of the elf file being compiled (find this in the cmake build directory)
 * Working directory is where the elf can be found
 
-(If you couldn't set the GDB executable for the MingGW toolchain earlier, then you can set it here instead).
+(You can also set the GDB executable here if you don't want to set it in your toolchain settings).
 
 ## Set a breakpoint
 
 Expand the project tree in CLion, then open up the main source file of the sample you chose (main.cpp in my case). Drop a break point on the first line inside `main`, then click debug and away you go.
 
 If something went wrong, double check all your directories are correct. Make sure you have the latest mGBA. Make sure gba-toolchain downloaded the dependencies (try reloading the CMake project).
+
+mGBA doesn't always like ELF files when the BIOS boot isn't skipped. If you have issues loading the elf, then check the skip BIOS animation option in mGBA.
 
 # GBAFix
 
