@@ -9,3 +9,6 @@ https://github.com/felixjones/gba-toolchain/wiki/Installing-on-Linux
 
 # Data and Assets with GBFS
 https://github.com/felixjones/gba-toolchain/wiki/Data-Assets-&-Resources-via-GBFS
+
+# Get started with CLion
+https://github.com/felixjones/gba-toolchain/wiki/Getting-started-with-CLion
