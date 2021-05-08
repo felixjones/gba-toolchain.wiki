@@ -106,3 +106,10 @@ If compiling and linking `gbfsTarget` as an object is not desired then a regular
 ```cmake
 gba_target_add_gbfs_dependency( my_executable resources.gbfs )
 ```
+## gba_target_link_posprintf( target )
+Links `posprintf` to the given target. See [danposluns.com/danposluns/gbadev/posprintf](http://danposluns.com/danposluns/gbadev/posprintf/index.html).
+### Example
+```cmake
+gba_target_link_posprintf( my_executable )
+```
+Also defines the macro `__posprintf` for detecting the presence of `posprintf` symbols.
