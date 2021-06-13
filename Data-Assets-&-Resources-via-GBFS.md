@@ -17,14 +17,14 @@ gba_add_gbfs_target( "my_assets_data.gbfs"
     # etc, etc
 )
 ```
+# Using GBFS
+## Via symbol
 The GBFS binary target needs to be added as a dependency to a CMake target to automatically compile and link the assets:
 ```cmake
 gba_target_add_gbfs_dependency( ${MY_TARGET} "my_assets_data.gbfs" )
 ```
 This will automatically use `bin2s` to compile and link the gbfs binary to the target.
 
-# Using GBFS
-## Via symbol
 Bin2s creates symbols based on the filename of the binary target, so with the above example the symbols created are:
 ```c
 extern const GBFS_FILE my_assets_data_gbfs;
@@ -43,7 +43,12 @@ int main() {
 }
 ```
 ## Via ROM appending
-As of this writing, automatic appending of GBFS dependencies is not yet implemented, however it can still be done manually as detailed in the GBFS readme.txt
+The GBFS binary target needs to be appended to end of the ROM. By default GBFS' `find_first_gbfs_file` searches in increments of 256 bytes, so the ROM must be padding to the next 256 byte boundary, achievable with an optional argument for `gba_target_object_copy`:
+```cmake
+gba_target_object_copy( ${MY_TARGET} "${MY_TARGET}.elf" "my_output_rom.gba" 256 )
+gba_target_append_gbfs( ${MY_TARGET} "my_assets_data.gbfs" "my_output_rom.gba" )
+```
+The contents of "my_assets_data.gbfs" are now appended to "my_output_rom.gba".
 
 The GBFS header is available and it can be used with the `__rom_end` symbol:
 ```c
@@ -54,7 +59,45 @@ typedef unsigned int u32;
 #include <gbfs.h>
 
 int main() {
-  const GBFS_FILE * gbfsFile = find_first_gbfs_file( __rom_end );
+  const GBFS_FILE * gbfsFile = find_first_gbfs_file( &__rom_end );
   const void * myFile = gbfs_get_obj( gbfsFile, "path/to/my/file.bin", NULL );
 }
 ```
+# Recommended setup
+Ideally the GBFS archive would be linked as a symbol: this produces the smallest sized ROM and avoids the `find_first_gbfs_file` (which may take some time to locate the GBFS files).
+
+However, this isn't an ideal solution for artists who may prefer a to rapidly iterate their content without the need to recompile and link source files. During project development, it is probably beneficial to use the ROM appending technique, however the appending technique does not work for ELF builds, which are typically used for debugging.
+
+One way to achieve this flexibility is with a CMake switch:
+```cmake
+option( GBFS_APPEND "Append GBFS asset file" OFF )
+# ...
+gba_target_object_copy( ${MY_TARGET} "${MY_TARGET}.elf" "my_output_rom.gba" 256 )
+if( ${GBFS_APPEND} )
+    gba_target_append_gbfs( ${MY_TARGET} my_assets_data.gbfs "my_output_rom.gba" )
+    target_compile_definitions( ${MY_TARGET} PRIVATE GBFS_APPEND=1 )
+else()
+    gba_target_add_gbfs_dependency( ${MY_TARGET} my_assets_data.gbfs)
+endif()
+```
+By defining `-DGBFS_APPEND=YES` the macro `GBFS_APPEND` is defined and can be used as such:
+```c
+#if defined( GBFS_APPEND )
+extern void * const __rom_end;
+#else
+extern const GBFS_FILE my_assets_data_gbfs;
+#endif
+
+/* ... */
+
+#if defined( GBFS_APPEND )
+const GBFS_FILE * gbfsFile = find_first_gbfs_file( &__rom_end );
+#else
+const GBFS_FILE * gbfsFile = &my_assets_data_gbfs;
+#endif
+
+/* Use gbfsFile as normal */
+```
+This allows `GBFS_APPEND` to be used as a switch for artist asset creation builds and debug/release builds.
+
+Additional tools are required for artists to extract, modify and re-append the GBFS binary.
