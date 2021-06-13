@@ -10,7 +10,7 @@ GBFS compiles provided files into a binary, which can then be linked to your tar
 
 A GBFS binary target can be created as such:
 ```cmake
-gba_add_gbfs_target( "my_assets_data.gbfs"
+gba_add_gbfs_target( my_assets_data.gbfs
     "path/to/my/file.bin"
     "path/to/other/thing.txt"
     # Path to additional files
@@ -21,7 +21,7 @@ gba_add_gbfs_target( "my_assets_data.gbfs"
 ## Via symbol
 The GBFS binary target needs to be added as a dependency to a CMake target to automatically compile and link the assets:
 ```cmake
-gba_target_add_gbfs_dependency( ${MY_TARGET} "my_assets_data.gbfs" )
+gba_target_add_gbfs_dependency( ${MY_TARGET} my_assets_data.gbfs )
 ```
 This will automatically use `bin2s` to compile and link the gbfs binary to the target.
 
@@ -45,8 +45,8 @@ int main() {
 ## Via ROM appending
 The GBFS binary target needs to be appended to end of the ROM. By default GBFS' `find_first_gbfs_file` searches in increments of 256 bytes, so the ROM must be padding to the next 256 byte boundary, achievable with an optional argument for `gba_target_object_copy`:
 ```cmake
-gba_target_object_copy( ${MY_TARGET} "${MY_TARGET}.elf" "my_output_rom.gba" 256 )
-gba_target_append_gbfs( ${MY_TARGET} "my_assets_data.gbfs" "my_output_rom.gba" )
+gba_target_object_copy( ${MY_TARGET} ${MY_TARGET} "my_output_rom.gba" 256 )
+gba_target_append_gbfs( ${MY_TARGET} my_assets_data.gbfs "my_output_rom.gba" )
 ```
 The contents of "my_assets_data.gbfs" are now appended to "my_output_rom.gba".
 
@@ -72,7 +72,7 @@ One way to achieve this flexibility is with a CMake switch:
 ```cmake
 option( GBFS_APPEND "Append GBFS asset file" OFF )
 # ...
-gba_target_object_copy( ${MY_TARGET} "${MY_TARGET}.elf" "my_output_rom.gba" 256 )
+gba_target_object_copy( ${MY_TARGET} ${MY_TARGET} "my_output_rom.gba" 256 )
 if( ${GBFS_APPEND} )
     gba_target_append_gbfs( ${MY_TARGET} my_assets_data.gbfs "my_output_rom.gba" )
     target_compile_definitions( ${MY_TARGET} PRIVATE GBFS_APPEND=1 )
