@@ -17,12 +17,13 @@ Applies the given `default` instruction set (either `arm` or `thumb`) to all oth
 gba_target_sources_instruction_set( my_thumb_executable thumb )
 gba_target_sources_instruction_set( my_arm_executable arm )
 ```
-## gba_target_object_copy( target input output )
+## gba_target_object_copy( target input output {padding} )
 Adds a post-build stage to `target` that performs `objcopy -O binary` to the given `input` and writes it to the given `output`
 ### Example
 ```cmake
 gba_target_object_copy( my_executable "my_executable.elf" "my_executable.gba" )
 ```
+The optional {padding} is an integer that describes the byte multiple to pad the output ROM to. This is useful for GBF, which by default searches for the GBFS signature across 256 byte increments.
 ## gba_target_fix( target inputOutput title gameCode makerCode version )
 If `gbafix` is present: adds a post-build stage to `target` that executes `gbafix` on the given `inputOutput` file.
 * `title` is a 12 character C string of the game's title
@@ -113,3 +114,10 @@ Links `posprintf` to the given target. See [danposluns.com/danposluns/gbadev/pos
 gba_target_link_posprintf( my_executable )
 ```
 Also defines the macro `__posprintf` for detecting the presence of `posprintf` symbols.
+## gba_target_append_gbfs( target gbfs input )
+For the given target, appends the given gbfs file to the input binary file.
+### Example
+```cmake
+gba_target_append_gbfs( my_executable my_gbfs_file.gbfs my_rom_file.gba )
+```
+The input binary file is modified. It is recommended to first pad the binary to a 256 byte boundary with `gba_target_object_copy` (see above) to accommodate the default GBFS signature search stride.
