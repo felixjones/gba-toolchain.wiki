@@ -121,3 +121,9 @@ For the given target, appends the given gbfs file to the input binary file.
 gba_target_append_gbfs( my_executable my_gbfs_file.gbfs my_rom_file.gba )
 ```
 The input binary file is modified. It is recommended to first pad the binary to a 256 byte boundary with `gba_target_object_copy` (see above) to accommodate the default GBFS signature search stride.
+## gba_target_archive_dotcode( target inputOutput {title} )
+For the given target, archive `inputOutput` as a GBA executable dotcode format. An optional `title` can be provided for the e-reader loader to display.
+### Example
+```cmake
+gba_target_archive_dotcode( my_executable my_executable.gba "My Exectuable" )
+```
