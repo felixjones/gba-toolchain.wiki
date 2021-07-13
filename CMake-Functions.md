@@ -35,11 +35,12 @@ If `gbafix` is present: adds a post-build stage to `target` that executes `gbafi
 gba_target_fix( my_executable "my_executable.elf" "My Game" "ABCD" "EF" 100 )
 ```
 ## gba_target_link_runtime( target library )
-Adds the runtime library dependency (either `rom` or `multiboot`) to the given `target`.
+Adds the runtime library dependency (either `rom`, `multiboot` or 'ereader') to the given `target`.
 ### Example
 ```cmake
 gba_target_link_runtime( my_executable_rom rom )
 gba_target_link_runtime( my_executable_multiboot multiboot )
+gba_target_link_runtime( my_executable_ereader ereader )
 ```
 ## gba_target_link_agb_abi( target )
 Links gba-toolchain's `libagbabi` to the given target.
