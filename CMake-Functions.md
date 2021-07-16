@@ -122,9 +122,15 @@ For the given target, appends the given gbfs file to the input binary file.
 gba_target_append_gbfs( my_executable my_gbfs_file.gbfs my_rom_file.gba )
 ```
 The input binary file is modified. It is recommended to first pad the binary to a 256 byte boundary with `gba_target_object_copy` (see above) to accommodate the default GBFS signature search stride.
-## gba_target_archive_dotcode( target inputOutput {title} )
-For the given target, archive `inputOutput` as a GBA executable dotcode format. An optional `title` can be provided for the e-reader loader to display.
+## gba_target_archive_dotcode( target input output region {title} )
+For the given target, archive `input` into a dotcode bitmap image file named `output` with the desired `region`. An optional `title` can be provided for the e-reader loader to display.
+
+Valid regions are:
+* `original` (currently not supported, requires some Z80 code)
+* `non-japan` for international e-readers
+* `japan-plus` for Japanese e-reader+
+* `raw` for pure data e-reader cards: intended for sending e-reader data to a second GBA
 ### Example
 ```cmake
-gba_target_archive_dotcode( my_executable my_executable.gba "My Exectuable" )
+gba_target_archive_dotcode( my_executable my_executable.gba my_executable non-japan "My Exectuable" )
 ```
