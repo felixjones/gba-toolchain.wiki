@@ -4,6 +4,8 @@ Setting the save-type to `FLASH1M_Vnnn` and using mGBA will allocate a FAT file 
 
 Example: `gba_target_link_runtime( ${MY_TARGET} flashcart FLASH1M_Vnnn )`
 
+The RTC chip is an `S-3511A REAL-TIME CLOCK`.
+
 # Available APIs
 
 The C `FILE` stream library is available: https://en.cppreference.com/w/c/io
