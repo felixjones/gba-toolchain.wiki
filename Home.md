@@ -12,3 +12,6 @@ https://github.com/felixjones/gba-toolchain/wiki/Data-Assets-&-Resources-via-GBF
 
 # Get started with CLion
 https://github.com/felixjones/gba-toolchain/wiki/Getting-started-with-CLion
+
+# Accessing Flashcart SD & RTC
+https://github.com/felixjones/gba-toolchain/wiki/Flashcart-SD-and-RTC
