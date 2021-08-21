@@ -34,14 +34,29 @@ If `gbafix` is present: adds a post-build stage to `target` that executes `gbafi
 ```cmake
 gba_target_fix( my_executable "my_executable.elf" "My Game" "ABCD" "EF" 100 )
 ```
-## gba_target_link_runtime( target library )
-Adds the runtime library dependency (either `rom`, `multiboot` or 'ereader') to the given `target`.
+## gba_target_link_runtime( target library {savetype} )
+Adds the runtime library dependency (either `rom`, `multiboot`, `ereader` or `flashcart`) to the given `target`.
 ### Example
 ```cmake
 gba_target_link_runtime( my_executable_rom rom )
 gba_target_link_runtime( my_executable_multiboot multiboot )
 gba_target_link_runtime( my_executable_ereader ereader )
+gba_target_link_runtime( my_executable_ereader flashcart FLASH1M_Vnnn )
 ```
+The optional `savetype` parameter will insert the save type string into the ROM header and modify the U code of the game ID to match the Everdrive save type format. In addition to this, the macros `__gba_save_string` and `__gba_save_id` will be defined.
+
+The table below shows valid save types and their corresponding macros.
+```
+savetype        __gba_save_string   __gba_save_id
+EEPROM_Vnnn     "EEPROM_Vnnn"       1
+SRAM_Vnnn       "SRAM_Vnnn"         2
+FLASH_Vnnn      "FLASH_Vnnn"        3
+FLASH512_Vnnn   "FLASH512_Vnnn"     3
+FLASH1M_Vnnn    "FLASH1M_Vnnn"      4
+```
+The characters `nnn` can be substituted for any other ASCII character. Official tools utilise these characters for version info, but for modern homebrew it is best to leave these as `nnn`.
+
+When using mGBA; the `flashcart` flag with `FLASH1M_Vnnn` will allocate a FAT file system in the save file. This can be used for testing file system code with the mGBA emulator. The resulting save file in this mode can be mounted on a desktop operating system with a program such as OSFMount.
 ## gba_target_link_agb_abi( target )
 Links gba-toolchain's `libagbabi` to the given target.
 
