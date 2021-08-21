@@ -41,7 +41,7 @@ Adds the runtime library dependency (either `rom`, `multiboot`, `ereader` or `fl
 gba_target_link_runtime( my_executable_rom rom )
 gba_target_link_runtime( my_executable_multiboot multiboot )
 gba_target_link_runtime( my_executable_ereader ereader )
-gba_target_link_runtime( my_executable_ereader flashcart FLASH1M_Vnnn )
+gba_target_link_runtime( my_executable_rom flashcart FLASH1M_Vnnn )
 ```
 The optional `savetype` parameter will insert the save type string into the ROM header and modify the U code of the game ID to match the Everdrive save type format. In addition to this, the macros `__gba_save_string` and `__gba_save_id` will be defined.
 
