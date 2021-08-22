@@ -1,4 +1,4 @@
-Linking the `libflashcart` runtime with `gba_target_link_runtime( ${MY_TARGET} flashcart )` will enable flashcart detect (as well as mGBA detection). As of this writing, only the Everdrive flashcart and mGBA are usable.
+Linking the `libflashcart` runtime with `gba_target_link_runtime( ${MY_TARGET} flashcart )` will enable flashcart detect (as well as mGBA detection). As of this writing, only the Everdrive and EZ Flash Omega (DE included) flashcarts work, along with mGBA.
 
 Setting the save-type to `FLASH1M_Vnnn` and using mGBA will allocate a FAT file system in the flash 1M save file. This is useful for testing file system code.
 
@@ -15,6 +15,8 @@ The C `<time.h>` is available: https://en.cppreference.com/w/c/chrono/time
 `<dirent.h>` is used for directory querying: https://pubs.opengroup.org/onlinepubs/7908799/xsh/dirent.h.html
 
 `_gettimeofday` is used for real-time clock (RTC): https://pubs.opengroup.org/onlinepubs/009604599/functions/gettimeofday.html
+
+The non-standard `settimeofday` is available for setting the real-time clock (RTC): https://linux.die.net/man/2/settimeofday
 
 # Accessing file system
 
@@ -128,4 +130,4 @@ fclose( file ); // FatFs commits writes on stream close
 
 # Memory consumption
 
-Varying amounts of EWRAM is allocated depending on the flashcart type in use. The mGBA Flash1M FAT requires functions to be in WRAM, so a section of EWRAM is allocated for those functions. Everdrive has some global variables to track state, as well as its SD response code buffer, so a small amount of EWRAM is also allocated for that. Finally, the Everdrive CRC16 functions require 512 bytes of storage, which is temporarily allocated in EWRAM during the lifetime of that function. EWRAM allocations are handled by `_sbrk`.
+Varying amounts of EWRAM is allocated depending on the flashcart type in use. The mGBA Flash1M FAT requires functions to be in WRAM, so a section of EWRAM is allocated for those functions. Everdrive has some global variables to track state, as well as its SD response code buffer, so a small amount of EWRAM is also allocated for that. Finally, the Everdrive CRC16 functions require 512 bytes of storage, which is temporarily allocated in EWRAM during the lifetime of that function. EWRAM allocations are handled by `_sbrk`. EZ Flash Omega routines are all in IWRAM.
