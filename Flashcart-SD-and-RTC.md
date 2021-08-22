@@ -107,6 +107,38 @@ int main( int argc, char * argv[] ) {
 }
 ```
 
+## Setting the current date & time
+
+```c
+#include <sys/time.h>
+
+int main( int argc, char * argv[] ) {
+    struct tm date;
+
+    // 10:30:00
+    date.tm_sec = 0;
+    date.tm_min = 30;
+    date.tm_hour = 10;
+
+    // 21st March 2001
+    date.tm_mday = 21; 
+    date.tm_mon = 2;
+    date.tm_year = 2001 - 1900;
+
+    date.tm_isdst = 0;
+
+    // Convert date to UNIX time
+    struct timeval tv;
+    tv.tv_usec = 0;
+    tv.tv_sec = mktime( &date );
+
+    // Set RTC to UNIX time
+    settimeofday( &tv, NULL );
+
+    while ( 1 ); // Loop forever
+}
+```
+
 # Disable file double buffering
 
 Unfortunately, the C file streams API buffers file writing by default. This is usually desirable to batch multiple file read/writes and prevent excessive SD card access that could reduce the lifetime of an SD card, however the underlying FatFs library also buffers SD card accesses for exactly the same reason. This results in two 512 byte buffer pages.
