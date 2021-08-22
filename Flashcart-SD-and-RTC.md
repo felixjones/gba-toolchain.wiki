@@ -16,6 +16,10 @@ The C `<time.h>` is available: https://en.cppreference.com/w/c/chrono/time
 
 `_gettimeofday` is used for real-time clock (RTC): https://pubs.opengroup.org/onlinepubs/009604599/functions/gettimeofday.html
 
+`mkdir` for creating directories on the SD: https://pubs.opengroup.org/onlinepubs/009695399/functions/mkdir.html
+
+`utimes` for setting the last modification date of a file or directory: https://pubs.opengroup.org/onlinepubs/009695399/functions/utimes.html Note: only the second structure in `struct timeval times[2]` is used (`times[1]`) as last access time is not available.
+
 The non-standard `settimeofday` is available for setting the real-time clock (RTC): https://linux.die.net/man/2/settimeofday
 
 # Accessing file system
