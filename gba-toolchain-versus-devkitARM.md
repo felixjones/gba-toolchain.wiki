@@ -10,9 +10,8 @@ The table below compares some features between gba-toolchain and devkitARM.
 |Compiler support|GCC & Clang|GCC|
 |AArch64|✔️|✔️|
 |32-bit Windows|✔️|❌ (msys2 is 64-bit only)|
-|License|[zlib](https://github.com/felixjones/gba-toolchain/blob/master/LICENSE.md)|Unclear in many cases|
 |IDE support|Any CMake compatible IDE (such as VSCode, CLion) or [Generator](https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html)|Any makefile compatible IDE|
-|gbafix|Compiled from devkitPro's [gba-tools](https://raw.githubusercontent.com/devkitPro/gba-tools/master/src/gbafix.c)|[gba-tools](https://raw.githubusercontent.com/devkitPro/gba-tools)|
+|gbafix|Compiled from devkitPro's [gba-tools](https://raw.githubusercontent.com/devkitPro/gba-tools/master/src/gbafix.c)|[gba-tools](https://github.com/devkitPro/gba-tools)|
 |[tonclib](https://github.com/devkitPro/libtonc)|✔️|✔️|
 |[Butano](https://github.com/GValiente/butano)|❌ Requires compiling separately|✔️|
 |[libgba](https://github.com/devkitPro/libgba)|Compatible, not provided|✔️|
