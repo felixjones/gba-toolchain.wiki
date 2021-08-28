@@ -149,3 +149,30 @@ Valid regions are:
 ```cmake
 gba_target_archive_dotcode( my_executable my_executable.gba my_executable non-japan "My Exectuable" )
 ```
+## gba_external_project_add( name {options} )
+Similar to `ExternalProject_Add`, but the CMake toolchain file is set to gba-toolchain's. Ideal for GBA subprojects, such as an embedded multiboot ROM.
+
+Options are:
+|Option|Type|Required|Description|
+|------|----|--------|-----------|
+|SOURCE_DIR|One|Yes|Path to the external project's directory that contains its `CMakeLists.txt` file|
+|BINARY_DIR|One|Yes|Path to where the external project will be built|
+|INSTALL_COMMAND|Variadic|No|Command to be ran after project is built. For example: copying the output binary to another directory|
+|CMAKE_COMMAND|Variadic|No|The CMake command tool used to build this external project. By default the parent project's `{CMAKE_COMMAND}` is used|
+|CMAKE_ARGS|Variadic|No|Additional CMake arguments for external project. This can be used to forward arguments such as `${CMAKE_BUILD_TYPE}`|
+|CMAKE_CACHE_ARGS|Variadic|No|Similar to above, but for toolchain arguments. The parent project's `${CMAKE_TOOLCHAIN_FILE}` is implicitly inserted into this argument. These arguments cannot be overridden.|
+|CMAKE_CACHE_DEFAULT_ARGS|Variadic|No|Similar to above, however these arguments may be overridden.|
+
+### Example
+```cmake
+gba_external_project_add( my_multiboot_rom
+    SOURCE_DIR "${CMAKE_SOURCE_DIR}/my_multiboot_rom"
+    BINARY_DIR "${CMAKE_BINARY_DIR}/my_multiboot_rom"
+    INSTALL_COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_BINARY_DIR}/my_multiboot_rom/my_multiboot_rom.mb" "${CMAKE_BINARY_DIR}"
+    CMAKE_CACHE_ARGS
+        -DUSE_CLANG:BOOL=${USE_CLANG}
+    CMAKE_ARGS
+        -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
+)
+add_dependencies( my_gba_rom my_multiboot_rom )
+```
