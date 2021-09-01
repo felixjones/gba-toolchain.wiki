@@ -34,14 +34,14 @@ If `gbafix` is present: adds a post-build stage to `target` that executes `gbafi
 ```cmake
 gba_target_fix( my_executable "my_executable.elf" "My Game" "ABCD" "EF" 100 )
 ```
-## gba_target_link_runtime( target library {savetype} )
+## gba_target_link_runtime( target library SAVE_TYPE {savetype} BUILD_TYPE {buildtype} )
 Adds the runtime library dependency (either `rom`, `multiboot`, `ereader` or `flashcart`) to the given `target`.
 ### Example
 ```cmake
 gba_target_link_runtime( my_executable_rom rom )
-gba_target_link_runtime( my_executable_multiboot multiboot )
+gba_target_link_runtime( my_executable_multiboot multiboot BUILD_TYPE MinSizeRel )
 gba_target_link_runtime( my_executable_ereader ereader )
-gba_target_link_runtime( my_executable_rom flashcart FLASH1M_Vnnn )
+gba_target_link_runtime( my_executable_rom flashcart SAVE_TYPE FLASH1M_Vnnn )
 ```
 The optional `savetype` parameter will insert the save type string into the ROM header and modify the U code of the game ID to match the Everdrive save type format. In addition to this, the macros `__gba_save_string` and `__gba_save_id` will be defined.
 
@@ -57,7 +57,9 @@ FLASH1M_Vnnn    "FLASH1M_Vnnn"      4
 The characters `nnn` can be substituted for any other ASCII character. Official tools utilise these characters for version info, but for modern homebrew it is best to leave these as `nnn`.
 
 When using mGBA; the `flashcart` flag with `FLASH1M_Vnnn` will allocate a FAT file system in the save file. This can be used for testing file system code with the mGBA emulator. The resulting save file in this mode can be mounted on a desktop operating system with a program such as OSFMount.
-## gba_target_link_agb_abi( target )
+
+The optional `buildtype` parameter will override `CMAKE_BUILD_TYPE` for this library.
+## gba_target_link_agb_abi( target BUILD_TYPE ${buildtype} )
 Links gba-toolchain's `libagbabi` to the given target.
 
 `libagbabi` comes with some GBA optimized functions, such as fast IWRAM division and IRQ handlers.
@@ -67,7 +69,8 @@ Also defines the macro `__agb_abi` for detecting the presence of `libagbabi` sym
 ```cmake
 gba_target_link_agb_abi( my_executable )
 ```
-## gba_target_link_tonc( target )
+The optional `buildtype` parameter will override `CMAKE_BUILD_TYPE` for this library.
+## gba_target_link_tonc( target BUILD_TYPE ${buildtype} )
 Links `tonclib` to the given target. See [coranac.com/man/tonclib](https://www.coranac.com/man/tonclib/).
 ### Example
 ```cmake
@@ -77,6 +80,7 @@ gba_target_link_tonc( my_executable )
 ```c
 #include <tonc.h>
 ```
+The optional `buildtype` parameter will override `CMAKE_BUILD_TYPE` for this library.
 ## gba_target_link_gba_plusplus( target )
 Includes `gba-plusplus` header library to the given target. See [gba-plusplus](https://github.com/felixjones/gba-plusplus).
 ### Example
@@ -97,7 +101,7 @@ gba_target_link_maxmod( my_executable )
 ```c
 #include <maxmod.h>
 ```
-## gba_target_link_gbfs( target )
+## gba_target_link_gbfs( target BUILD_TYPE ${buildtype} )
 Links `gbfs` to the given target. See [pineight.com/gba/#gbfs](https://pineight.com/gba/#gbfs).
 ### Example
 ```cmake
@@ -109,6 +113,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 #include <gbfs.h>
 ```
+The optional `buildtype` parameter will override `CMAKE_BUILD_TYPE` for this library.
 ## gba_add_gbfs_target( target ... )
 Adds new GBFS target named `target` with a list of files to be compiled into the GBFS archive.
 ### Example
