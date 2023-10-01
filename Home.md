@@ -2,10 +2,7 @@
 
 <!-- TOC -->
 * [Installing to `.gba` ROM binary](#installing-to-gba-rom-binary)
-  * [`DESTINATION`](#destination)
-  * [`CONCAT`](#concat)
 * [Asset libraries](#asset-libraries)
-  * [`PREFIX`](#prefix)
 <!-- TOC -->
 
 ## Installing to `.gba` ROM binary
